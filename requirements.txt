@@ -1,0 +1,5 @@
+flask
+feedparser
+deep-translator
+scikit-learn
+gunicorn

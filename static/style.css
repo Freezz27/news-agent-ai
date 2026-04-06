@@ -1,0 +1,70 @@
+/* Общие стили */
+body {
+    background-color: #f4f7f6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+}
+
+/* Карточки новостей */
+.card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 15px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.card-text {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Кастомные бейджи для категорий */
+.badge-category {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* Цвета для разных категорий */
+.tech { background-color: #e7f1ff; color: #0d6efd; }
+.sports { background-color: #e6f4ea; color: #198754; }
+.politics { background-color: #fce8e8; color: #d93025; }
+.economy { background-color: #fff8e1; color: #f9ab00; }
+.other { background-color: #f1f3f4; color: #5f6368; }
+
+/* Кнопка */
+.btn-outline-dark {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn-outline-dark:hover {
+    background-color: #333;
+    color: #fff;
+}

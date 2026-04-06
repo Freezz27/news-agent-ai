@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Agent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark mb-5">
+    <div class="container">
+        <a class="navbar-brand" href="/">🤖 AI News Agent</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-md-6 offset-md-3">
+            <form action="/" method="get" class="d-flex shadow-sm">
+                <input type="text" name="q" class="form-control border-0 p-3" placeholder="Поиск новостей..." value="{{ query }}">
+                <button class="btn btn-primary px-4" type="submit">Найти</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for item in news %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 p-3">
+                <div class="card-body">
+                    <div class="badge-category 
+                        {% if item.category == 'technology' %}tech
+                        {% elif item.category == 'sports' %}sports
+                        {% elif item.category == 'politics' %}politics
+                        {% elif item.category == 'economy' %}economy
+                        {% else %}other{% endif %}">
+                        {{ item.category }}
+                    </div>
+                    <h5 class="card-title">{{ item.title }}</h5>
+                    <p class="card-text">{{ item.description }}</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="{{ item.link }}" target="_blank" class="btn btn-outline-dark btn-sm w-100">Читать источник</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center mt-5">
+            <h3 class="text-muted">Ничего не нашли :(</h3>
+            <a href="/" class="btn btn-link">Вернуться к списку</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer class="text-center mt-5 py-4 border-top">
+    <p class="text-muted small">Powered by Flask & Machine Learning</p>
+</footer>
+
+</body>
+</html>
